@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fara7tech</title>
+
+<style>
+body{
+    margin:0;
+    padding:12px;
+    font-family:Arial, sans-serif;
+    direction:rtl;
+    background:#f7f7f7;
+}
+
+/* ===== اللوجو ===== */
+.logo-wrapper{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    margin:14px 0 18px;
+    direction:ltr;
+    animation: float 4s ease-in-out infinite;
+}
+
+.logo-icon svg{
+    width:36px;
+    height:36px;
+    fill:#000;
+}
+
+.logo{
+    font-size:34px;
+    font-weight:bold;
+    color:#4CAF50;
+}
+.logo span{color:#000;}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-8px);}
+    100%{transform:translateY(0);}
+}
+
+/* ===== الجدول ===== */
+.table-wrapper{
+    width:100%;
+    max-height:70vh;
+    overflow:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    table-layout:fixed;
+    direction:ltr;
+    background:#fff;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:10px 6px;
+    text-align:center;
+    font-size:14px;
+}
+
+/* عناوين الجدول */
+thead th{
+    position:sticky;
+    top:0;
+    background:#4CAF50;
+    color:#fff;
+    font-weight:bold;
+}
+
+th:not(.row-num),
+td:not(.row-num){
+    width:30%;
+}
+
+.row-num{
+    width:10%;
+    background:#000;
+    color:#fff;
+    font-weight:bold;
+}
+
+tbody td:nth-child(3){
+    background:#e8f5e9;
+    color:#1b5e20;
+    font-weight:bold;
+}
+
+/* ===== الأزرار ===== */
+.btns{
+    display:flex;
+    gap:10px;
+    margin:18px 0 12px;
+}
+
+.action-btn{
+    flex:1;
+    padding:10px 0;
+    font-size:15px;
+    border:none;
+    color:#fff;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.add-btn{background:#4CAF50;}
+.save-btn{background:#f44336;}
+.delete-btn{background:#4CAF50;}
+
+/* ===== الفوتر ===== */
+.footer-box{
+    margin:12px auto 0;
+    padding:12px;
+    text-align:center;
+    background:#4CAF50;
+    color:#000;
+    font-size:16px;
+    border-radius:8px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- اللوجو -->
+<div class="logo-wrapper">
+    <div class="logo-icon">
+        <svg viewBox="0 0 24 24">
+            <path d="M19.14,12.94a7.43,7.43,0,0,0,.05-.94,7.43,7.43,0,0,0-.05-.94l2.11-1.65a.5.5,0,0,0,.12-.64l-2-3.46a.5.5,0,0,0-.6-.22l-2.49,1a7.28,7.28,0,0,0-1.63-.94l-.38-2.65A.5.5,0,0,0,13.78,1H10.22a.5.5,0,0,0-.49.42L9.35,4.07a7.28,7.28,0,0,0-1.63.94l-2.49-1a.5.5,0,0,0-.6.22l-2,3.46a.5.5,0,0,0,.12.64L4.86,11.06a7.43,7.43,0,0,0-.05.94,7.43,7.43,0,0,0,.05.94L2.75,14.59a.5.5,0,0,0-.12.64l2,3.46a.5.5,0,0,0,.6.22l2.49-1a7.28,7.28,0,0,0,1.63.94l.38,2.65a.5.5,0,0,0,.49.42h3.56a.5.5,0,0,0,.49-.42l.38-2.65a7.28,7.28,0,0,0,1.63-.94l2.49,1a.5.5,0,0,0,.6-.22l2-3.46a.5.5,0,0,0-.12-.64ZM12,15.5A3.5,3.5,0,1,1,15.5,12,3.5,3.5,0,0,1,12,15.5Z"/>
+        </svg>
+    </div>
+    <div class="logo">Fara7<span>tech</span></div>
+</div>
+
+<div class="table-wrapper">
+<table>
+<thead id="tableHead">
+<tr>
+    <th contenteditable="true">الايجار</th>
+    <th contenteditable="true">الاجازه</th>
+    <th contenteditable="true">الصنف</th>
+    <th class="row-num">#</th>
+</tr>
+</thead>
+<tbody id="tableBody"></tbody>
+</table>
+</div>
+
+<div class="btns">
+    <button class="action-btn add-btn" onclick="addRow()">إضافة صف</button>
+    <button class="action-btn save-btn" onclick="saveChanges()">حفظ البيانات</button>
+    <button class="action-btn delete-btn" onclick="deleteRow()">حذف صف</button>
+</div>
+
+<div class="footer-box">
+Powered By MR.eslam Khalid
+</div>
+
+<script>
+const tableBody = document.getElementById("tableBody");
+const tableHead = document.getElementById("tableHead");
+
+window.onload = () => {
+    const savedHead = localStorage.getItem("tableHeadData");
+    const savedBody = localStorage.getItem("tableBodyData");
+
+    if(savedHead){
+        tableHead.innerHTML = savedHead;
+    }
+
+    if(savedBody){
+        tableBody.innerHTML = savedBody;
+    }else{
+        createRows(10);
+    }
+};
+
+function createRows(count){
+    tableBody.innerHTML = "";
+    for(let i=1;i<=count;i++){
+        tableBody.innerHTML += rowTemplate(i);
+    }
+}
+
+function addRow(){
+    tableBody.innerHTML += rowTemplate(tableBody.rows.length + 1);
+}
+
+function deleteRow(){
+    if(tableBody.rows.length){
+        tableBody.deleteRow(-1);
+        updateRowNumbers();
+    }
+}
+
+function updateRowNumbers(){
+    [...tableBody.rows].forEach((row,i)=>{
+        row.querySelector(".row-num").textContent = i + 1;
+    });
+}
+
+function rowTemplate(num){
+    return `
+    <tr>
+        <td contenteditable></td>
+        <td contenteditable></td>
+        <td contenteditable></td>
+        <td class="row-num">${num}</td>
+    </tr>`;
+}
+
+function saveChanges(){
+    localStorage.setItem("tableHeadData", tableHead.innerHTML);
+    localStorage.setItem("tableBodyData", tableBody.innerHTML);
+    alert("تم الحفظ بنجاح ✅");
+}
+</script>
+
+</body>
+</html>
